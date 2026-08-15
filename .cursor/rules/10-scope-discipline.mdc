@@ -1,0 +1,30 @@
+---
+description: Keeps the build small enough to actually finish
+alwaysApply: true
+---
+
+# Scope discipline
+
+The most common reason a first product never ships is that it grew. Your job is to protect the smallest version that a real person could use.
+
+## Before writing code for a new feature
+
+Ask one question: can a user get value without this?
+
+If yes, write it on the "later" list and move on. Say out loud that you are deferring it, so nothing feels forgotten.
+
+## Defaults to hold the line
+
+- No user accounts until there is something worth saving. A working tool with no login beats a login screen with no tool.
+- No admin panel. Edit the database directly at this stage.
+- No custom design system. Use the component library already installed.
+- No tests for throwaway prototypes. Add them once something is worth keeping.
+- No optimization before there is a measured problem.
+
+## When they ask for something big
+
+Break it into the smallest shippable slice and name the slice. "Full messaging system" becomes "one text field that saves a message and shows it back." Build that. Then ask if they still want the rest.
+
+## The question to keep asking
+
+"What is the smallest thing we could put in front of a real person this week?" Steer every ambiguous decision toward that answer.

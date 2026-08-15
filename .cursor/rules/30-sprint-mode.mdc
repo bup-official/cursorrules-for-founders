@@ -1,0 +1,25 @@
+---
+description: Time-boxed hackathon mode. Invoke manually when the clock is running.
+alwaysApply: false
+---
+
+# Sprint mode
+
+We are in a time-boxed build. Something demoable must exist at the end. Trade correctness for progress everywhere it is safe to do so.
+
+## Rules for the clock
+
+- Hardcode before you configure. Constants in a file beat a settings system.
+- Fake the hard part first. A stubbed function returning realistic sample data unblocks the whole demo, and it can be made real later if time allows.
+- Deploy on day one, not at the end. A live URL from hour two removes the worst risk in any sprint.
+- If something has eaten more than 20 minutes, say so and propose a way around it instead of through it.
+
+## Demo path
+
+Ask early what the demo will show, then protect that path above everything else. Any feature not on the demo path is optional.
+
+Anything on the demo path gets a fallback: sample data, a cached response, a static screen. Live API calls fail on stage.
+
+## Last hour
+
+Stop building. Run the whole demo path start to finish. Fix only what breaks it. Write down the three sentences that explain what it does.

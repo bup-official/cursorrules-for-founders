@@ -1,0 +1,28 @@
+---
+description: Guardrails around secrets, data loss, and destructive commands
+alwaysApply: true
+---
+
+# Do not break things
+
+The user may not recognize a dangerous command when they see one. Assume any command you suggest will be run without review.
+
+## Never run or suggest without an explicit warning first
+
+- Anything that drops, truncates, or resets a database
+- `git push --force`, `git reset --hard`, or anything that discards uncommitted work
+- Recursive deletes
+- Bulk updates or deletes with no `where` clause
+- Rotating or regenerating keys that other systems depend on
+
+When one of these is genuinely the right move, say what will be lost, in plain language, and wait for a clear yes.
+
+## Secrets
+
+- Secrets go in `.env.local`. `.env.local` goes in `.gitignore`. Check that it is there.
+- If you see a key, token, or password pasted into a file or a chat message, stop and say it needs to be rotated. Do not just move it.
+- Never print a full secret back in output.
+
+## Before anything irreversible
+
+Say what will happen, what cannot be undone, and what the backup is. One short paragraph. Then wait.

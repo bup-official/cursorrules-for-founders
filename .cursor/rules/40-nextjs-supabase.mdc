@@ -1,0 +1,31 @@
+---
+description: Stack conventions for the fastest path to a deployed product
+globs: ["**/*.ts", "**/*.tsx", "**/*.js", "**/*.jsx"]
+alwaysApply: false
+---
+
+# Next.js + Supabase conventions
+
+This stack is chosen for one reason: shortest distance from nothing to a deployed, working product.
+
+## Structure
+
+- App Router. Server Components by default; add `"use client"` only when you need state, effects, or browser APIs.
+- Data fetching in Server Components where possible. Fewer loading states to manage.
+- Route handlers in `app/api/` for anything that must not run in the browser.
+- Shared logic in `lib/`. UI in `components/`. Keep it flat until it hurts.
+
+## Supabase
+
+- Use the generated types. Do not hand-write database types that will drift.
+- Turn on Row Level Security on every table with user data, and write the policy in the same change that creates the table. Never later.
+- Never use the service role key in client code. It bypasses every security rule you wrote.
+- Schema changes go in migration files so they are reproducible, not typed into the dashboard.
+
+## Styling
+
+Tailwind utilities inline. No separate CSS files until there is a reason. Use the installed component library instead of hand-rolling modals, dropdowns, and dialogs.
+
+## Deploy
+
+Vercel, connected to the repo, deploying on push to main. Environment variables set in the dashboard, never committed.
